@@ -1,0 +1,15 @@
+{
+  "name": "smart-accessible-components",
+  "version": "0.1.0",
+  "description": "Framework-agnostic, WCAG-friendly accessible UI components (menus, modals, accordions, sliders).",
+  "main": "src/index.js",
+  "type": "module",
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "wcag",
+    "aria",
+    "ui-components"
+  ],
+  "license": "MIT"
+}

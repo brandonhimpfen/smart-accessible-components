@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Accessible Components – Basic Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      margin: 2rem;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      background: white;
+      padding: 1.5rem;
+      max-width: 480px;
+      width: 100%;
+      border-radius: 0.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    .accordion button {
+      width: 100%;
+      text-align: left;
+      padding: 0.5rem;
+      font-weight: 600;
+    }
+    .accordion [data-accordion-panel] {
+      padding: 0.5rem 0.75rem;
+      border-left: 2px solid #ddd;
+      margin-bottom: 0.5rem;
+    }
+    nav {
+      margin-bottom: 1rem;
+    }
+    #menu {
+      margin-top: 0.25rem;
+      border: 1px solid #ddd;
+      padding: 0.5rem 0;
+      list-style: none;
+      max-width: 160px;
+      background: white;
+    }
+    #menu li {
+      padding: 0;
+      margin: 0;
+    }
+    #menu a {
+      display: block;
+      padding: 0.25rem 0.5rem;
+      text-decoration: none;
+      color: #111;
+    }
+    #menu a:focus,
+    #menu a:hover {
+      background: #f2f2f2;
+      outline: none;
+    }
+    .slider-wrapper {
+      margin-top: 1rem;
+      max-width: 320px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Smart Accessible Components – Demo</h1>
+  
+  <p>This page shows basic usage of the accessible modal, accordion, menu, and slider.</p>
+
+  <section aria-labelledby="modal-demo-title">
+    <h2 id="modal-demo-title">Modal dialog</h2>
+    <button id="open-modal">Open modal</button>
+
+    <div
+      id="example-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      hidden
+    >
+      <div class="modal-content">
+        <h3 id="modal-title">Example modal</h3>
+        <p>This modal traps focus and closes with the <kbd>Esc</kbd> key.</p>
+        <button id="close-modal" data-modal-close>Close</button>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section aria-labelledby="accordion-demo-title">
+    <h2 id="accordion-demo-title">Accordion</h2>
+    <div class="accordion" data-accordion id="example-accordion">
+      <h3>
+        <button data-accordion-header>Section 1</button>
+      </h3>
+      <div data-accordion-panel>
+        <p>Content for section one.</p>
+      </div>
+
+      <h3>
+        <button data-accordion-header>Section 2</button>
+      </h3>
+      <div data-accordion-panel>
+        <p>Content for section two.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section aria-labelledby="menu-demo-title">
+    <h2 id="menu-demo-title">Menu</h2>
+    <nav>
+      <button id="menu-button">Open menu</button>
+      <ul id="menu" data-menu hidden>
+        <li><a href="#profile">Profile</a></li>
+        <li><a href="#settings">Settings</a></li>
+        <li><a href="#logout">Log out</a></li>
+      </ul>
+    </nav>
+  </section>
+
+  <hr>
+
+  <section aria-labelledby="slider-demo-title">
+    <h2 id="slider-demo-title">Slider</h2>
+    <div class="slider-wrapper">
+      <label for="volume">Volume</label>
+      <input type="range" id="volume" min="0" max="100" step="5" value="40">
+      <div aria-live="polite" id="volume-output">Current value: 40</div>
+    </div>
+  </section>
+
+  <script type="module">
+    import {
+      AccessibleModal,
+      AccessibleAccordion,
+      AccessibleMenu,
+      AccessibleSlider
+    } from "../src/index.js";
+
+    // Modal
+    const modalEl = document.querySelector("#example-modal");
+    const openBtn = document.querySelector("#open-modal");
+    const closeBtn = document.querySelector("#close-modal");
+
+    new AccessibleModal(modalEl, {
+      openTriggers: [openBtn],
+      closeTriggers: [closeBtn]
+    });
+
+    // Accordion
+    const accordionRoot = document.querySelector("[data-accordion]");
+    new AccessibleAccordion(accordionRoot, { allowMultiple: false });
+
+    // Menu
+    const menuButton = document.querySelector("#menu-button");
+    const menuEl = document.querySelector("#menu");
+    new AccessibleMenu(menuButton, menuEl);
+
+    // Slider
+    const volumeInput = document.querySelector("#volume");
+    const volumeOutput = document.querySelector("#volume-output");
+
+    new AccessibleSlider(volumeInput, {
+      onChange(value) {
+        volumeOutput.textContent = `Current value: ${value}`;
+      }
+    });
+  </script>
+</body>
+</html>
